@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Adventure: Travel Vocabulary</title>
+    <!-- Tailwind CSS for high-quality, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for friendly UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredoka for playful headers, Inter for readable copy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+        }
+        .header-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom smooth transitions */
+        .page-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Floating cloud animation */
+        @keyframes floatCloud {
+            0% { transform: translateX(-10%) translateY(0px); }
+            50% { transform: translateX(10%) translateY(-10px); }
+            100% { transform: translateX(-10%) translateY(0px); }
+        }
+        .animate-cloud-slow {
+            animation: floatCloud 20s ease-in-out infinite;
+        }
+        .animate-cloud-fast {
+            animation: floatCloud 12s ease-in-out infinite;
+        }
+        /* Bounce card hover */
+        .hover-bounce:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden relative">
+
+    <!-- Ambient Background Elements (Clouds & Planes) -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Sun -->
+        <div class="absolute top-10 right-12 w-24 h-24 bg-yellow-300 rounded-full blur-xl opacity-60"></div>
+        <!-- Cloud 1 -->
+        <div class="absolute top-24 left-10 w-48 h-16 bg-white rounded-full opacity-65 blur-xs animate-cloud-slow"></div>
+        <!-- Cloud 2 -->
+        <div class="absolute top-48 right-16 w-64 h-20 bg-white rounded-full opacity-55 blur-xs animate-cloud-fast"></div>
+        <!-- Cloud 3 -->
+        <div class="absolute bottom-36 left-1/4 w-56 h-16 bg-white rounded-full opacity-40 blur-xs animate-cloud-slow" style="animation-delay: -5s;"></div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="w-full bg-white/80 backdrop-blur-md border-b border-sky-100 py-4 px-6 flex justify-between items-center z-10 sticky top-0 shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="bg-sky-500 text-white p-2.5 rounded-2xl shadow-md shadow-sky-200">
+                <i class="fa-solid fa-plane-departure text-xl"></i>
+            </div>
+            <div>
+                <h1 class="header-font text-2xl font-bold text-sky-900 tracking-wide">Airport Adventure</h1>
+                <p class="text-xs text-sky-500 font-semibold tracking-wider uppercase">English Level A2 Vocab Kit</p>
+            </div>
+        </div>
+        
+        <!-- Score/Progress Indicator -->
+        <div class="flex items-center gap-4">
+            <div id="statsBadge" class="hidden bg-sky-50 border border-sky-200 px-4 py-2 rounded-2xl flex items-center gap-2">
+                <i class="fa-solid fa-star text-amber-500 text-lg animate-pulse"></i>
+                <span class="text-sky-900 font-bold" id="scoreValue">Stars: 0</span>
+            </div>
+            <!-- Audio toggle button -->
+            <button id="muteBtn" onclick="toggleMute()" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-all shadow-sm">
+                <i id="muteIcon" class="fa-solid fa-volume-high"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Application Container -->
+    <main class="flex-grow flex items-center justify-center p-4 md:p-6 z-10 w-full max-w-6xl mx-auto">
+        
+        <!-- ============================================= -->
+        <!-- SCREEN 1: WELCOME / HOME SCREEN               -->
+        <!-- ============================================= -->
+        <div id="screenHome" class="page-transition w-full max-w-3xl bg-white/95 rounded-3xl p-8 md:p-12 shadow-2xl shadow-sky-900/10 border border-sky-100 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-40 h-40 bg-sky-100/50 rounded-full blur-2xl"></div>
+            
+            <div class="flex-1 space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+                    Ready For Takeoff!
+                </div>
+                <h2 class="header-font text-4xl md:text-5xl font-extrabold text-sky-950 leading-tight">
+                    Pack Your Bags, Let's Learn!
+                </h2>
+                <p class="text-slate-600 text-lg">
+                    Welcome, Explorer! Get ready to fly high and master <span class="font-semibold text-sky-600">10 essential travel words</span>. Pack your virtual suitcase, study cards, and practice in fun minigames!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <button onclick="changeScreen('Learn')" class="bg-sky-500 hover:bg-sky-600 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg shadow-sky-300 hover:shadow-sky-400 transition-all hover-bounce flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-passport text-xl"></i> Start Learning!
+                    </button>
+                    <button onclick="changeScreen('Practice')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-lg px-8 py-4 rounded-2xl transition-all flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-gamepad text-xl"></i> Jump to Games
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Hero Mascot / Illustration -->
+            <div class="w-full max-w-[280px] md:max-w-[320px] flex justify-center">
+                <div class="relative bg-gradient-to-tr from-sky-400 to-indigo-400 p-4 rounded-3xl shadow-xl">
+                    <!-- SVG Character Pilot or Traveler -->
+                    <svg class="w-56 h-56" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="90" fill="#E0F2FE" />
+                        <!-- Cloud behind head -->
+                        <path d="M40 140 C50 120, 80 120, 90 140" stroke="#BAE6FD" stroke-width="4" stroke-linecap="round" />
+                        <!-- Pilot Cap -->
+                        <path d="M50 85 C50 50, 150 50, 150 85 Z" fill="#1E3A8A" />
+                        <rect x="44" y="80" width="112" height="10" rx="5" fill="#1E293B" />
+                        <circle cx="100" cy="65" r="10" fill="#F59E0B" />
+                        <!-- Face -->
+                        <path d="M60 85 C60 140, 140 140, 140 85 Z" fill="#FFEDD5" />
+                        <!-- Eyes & Glasses -->
+                        <circle cx="85" cy="95" r="12" fill="none" stroke="#1E293B" stroke-width="3" />
+                        <circle cx="115" cy="95" r="12" fill="none" stroke="#1E293B" stroke-width="3" />
+                        <line x1="97" y1="95" x2="103" y2="95" stroke="#1E293B" stroke-width="3" />
+                        <!-- Cute Blush -->
+                        <circle cx="75" cy="110" r="6" fill="#FCA5A5" opacity="0.6"/>
+                        <circle cx="125" cy="110" r="6" fill="#FCA5A5" opacity="0.6"/>
+                        <!-- Happy Smile -->
+                        <path d="M90 115 Q100 125, 110 115" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <!-- Pilot Suit Collar -->
+                        <path d="M70 145 L100 170 L130 145" fill="#FFFFFF" />
+                        <path d="M60 145 L100 175 L140 145" fill="#1E3A8A" />
+                        <polygon points="100,150 95,170 105,170" fill="#F59E0B" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- SCREEN 2: LEARN / FLASHCARDS SCREEN           -->
+        <!-- ============================================= -->
+        <div id="screenLearn" class="page-transition hidden w-full max-w-4xl flex flex-col gap-6">
+            <!-- Progress Bar -->
+            <div class="bg-white/80 p-4 rounded-2xl border border-sky-100 flex items-center justify-between gap-4">
+                <button onclick="changeScreen('Home')" class="text-slate-600 hover:text-sky-600 font-bold flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-sky-50 transition-all">
+                    <i class="fa-solid fa-arrow-left"></i> Home
+                </button>
+                <div class="flex-grow max-w-md bg-slate-200 h-3.5 rounded-full overflow-hidden">
+                    <div id="learnProgress" class="bg-sky-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                </div>
+                <span class="text-sky-900 font-extrabold" id="learnCount">Card 1 / 10</span>
+            </div>
+
+            <!-- Double-sided layout obeying the Space Rule (Spatial Contiguity) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                <!-- Left Card: Dynamic SVG Visual Illustration -->
+                <div class="bg-white rounded-3xl p-8 border border-sky-100 shadow-xl flex flex-col justify-center items-center relative min-h-[350px]">
+                    <div class="absolute top-4 left-4 bg-sky-50 text-sky-500 text-xs font-bold px-2.5 py-1 rounded-lg">
+                        Visual Tool
+                    </div>
+                    <!-- Audio Speak Button -->
+                    <button onclick="speakWord('en-US')" class="absolute top-4 right-4 bg-sky-500 hover:bg-sky-600 text-white p-3 rounded-xl shadow-md transition-all hover:scale-105" title="Listen Pronunciation">
+                        <i class="fa-solid fa-volume-high text-lg"></i>
+                    </button>
+                    
+                    <!-- Dynamic Graphic Container (Injected by JS) -->
+                    <div id="cardGraphic" class="w-full max-w-[260px] flex justify-center items-center">
+                        <!-- SVG will be dynamically injected here -->
+                    </div>
+                </div>
+
+                <!-- Right Card: Word & Definition Info (Near its picture!) -->
+                <div class="bg-white rounded-3xl p-8 border border-sky-100 shadow-xl flex flex-col justify-between min-h-[350px]">
+                    <div class="space-y-6">
+                        <div class="space-y-1">
+                            <span class="text-sky-500 font-extrabold uppercase text-xs tracking-wider">Vocabulary Study</span>
+                            <h3 id="cardWord" class="header-font text-4xl font-extrabold text-sky-950 flex items-center gap-3">
+                                Word
+                            </h3>
+                        </div>
+                        <div class="p-5 bg-sky-50/70 border border-sky-100/80 rounded-2xl">
+                            <p class="text-xs font-bold text-sky-700 uppercase tracking-widest mb-1">Easy Definition (A2):</p>
+                            <p id="cardDefinition" class="text-slate-700 text-lg leading-relaxed">
+                                Definition text goes here.
+                            </p>
+                        </div>
+                        <div class="p-4 bg-amber-50/50 border border-amber-100 rounded-2xl flex items-start gap-3">
+                            <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs font-bold text-amber-800">Learn Tip:</p>
+                                <p id="cardMemoryTip" class="text-xs text-amber-700">Connecting this picture with the word builds neural pathways!</p>
+                            </div>
+                        </div>
+
+                        <!-- Pronunciation Lab Section -->
+                        <div class="p-4 bg-sky-50 rounded-2xl border border-sky-100 space-y-3">
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold text-sky-800 uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-microphone-lines text-sky-500"></i> Pronunciation Lab
+                                </span>
+                                <!-- US vs UK Accents Toggles -->
+                                <div class="flex gap-1.5">
+                                    <button id="accentUSBtn" onclick="speakWord('en-US')" class="px-2.5 py-1.5 bg-white hover:bg-sky-100 border border-sky-200 text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-sm text-slate-700">
+                                        🇺🇸 US Accent
+                                    </button>
+                                    <button id="accentUKBtn" onclick="speakWord('en-GB')" class="px-2.5 py-1.5 bg-white hover:bg-sky-100 border border-sky-200 text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-sm text-slate-700">
+                                        🇬🇧 UK Accent
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Speaking Tester Area -->
+                            <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-sky-100/80 shadow-sm">
+                                <button id="micBtn" onclick="toggleMicrophone()" class="w-11 h-11 rounded-full bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center shadow-md transition-all hover:scale-105 active:scale-95 shrink-0" title="Practice Speaking">
+                                    <i id="micIcon" class="fa-solid fa-microphone text-md"></i>
+                                </button>
+                                <div class="flex-grow min-w-0">
+                                    <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Say this word:</p>
+                                    <p id="micStatusText" class="text-xs font-bold text-slate-700 truncate">Tap the microphone to speak...</p>
+                                </div>
+                                <!-- Success feedback check -->
+                                <div id="pronounceSuccessBadge" class="hidden text-emerald-500 text-lg animate-bounce shrink-0">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card navigation controls -->
+                    <div class="flex justify-between items-center pt-6 border-t border-slate-100">
+                        <button onclick="navigateCards(-1)" id="prevCardBtn" class="px-5 py-3 border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 transition-all font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-chevron-left"></i> Back
+                        </button>
+                        <button onclick="navigateCards(1)" id="nextCardBtn" class="px-6 py-3 bg-sky-500 hover:bg-sky-600 text-white rounded-xl shadow-md transition-all font-bold flex items-center gap-2">
+                            Next <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- SCREEN 3: PRACTICE / MINI-GAME HUB SCREEN     -->
+        <!-- ============================================= -->
+        <div id="screenPractice" class="page-transition hidden w-full max-w-4xl flex flex-col gap-6">
+            <!-- Header navigation block -->
+            <div class="bg-white/80 p-4 rounded-2xl border border-sky-100 flex items-center justify-between gap-4">
+                <button onclick="changeScreen('Home')" class="text-slate-600 hover:text-sky-600 font-bold flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-sky-50 transition-all">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </button>
+                <div class="flex items-center gap-2">
+                    <span class="header-font font-bold text-sky-950">Choose Your Airport Game Duty!</span>
+                </div>
+                <div class="w-10"></div> <!-- spacing balance -->
+            </div>
+
+            <!-- Game Cards Grid Selector -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Game Option 1: Terminal Sorting -->
+                <div class="bg-white border border-sky-100 rounded-3xl p-6 shadow-lg hover-bounce flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-boxes-packing"></i>
+                        </div>
+                        <h4 class="header-font text-xl font-bold text-sky-950">Terminal Sorting</h4>
+                        <p class="text-sm text-slate-600">Match luggage cards with their correct word descriptions. Simple click & line connector mode!</p>
+                    </div>
+                    <button onclick="launchSortingGame()" class="w-full py-3 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-xl shadow-md hover:shadow-sky-100 transition-all flex items-center justify-center gap-2">
+                        Play Game <i class="fa-solid fa-circle-play"></i>
+                    </button>
+                </div>
+
+                <!-- Game Option 2: Gate Boarding Pass Challenge -->
+                <div class="bg-white border border-indigo-100 rounded-3xl p-6 shadow-lg hover-bounce flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-plane-arrival"></i>
+                        </div>
+                        <h4 class="header-font text-xl font-bold text-sky-950">Boarding Quiz</h4>
+                        <p class="text-sm text-slate-600">Help travelers find their gate. Read definitions and choose the matching picture fast to get high scores!</p>
+                    </div>
+                    <button onclick="launchBoardingGame()" class="w-full py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl shadow-md hover:shadow-indigo-100 transition-all flex items-center justify-center gap-2">
+                        Play Game <i class="fa-solid fa-circle-play"></i>
+                    </button>
+                </div>
+
+                <!-- Game Option 3: AI Flight Roleplay (Gemini Enabled!) -->
+                <div class="bg-white border border-emerald-100 rounded-3xl p-6 shadow-lg hover-bounce flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl relative">
+                            <i class="fa-solid fa-robot"></i>
+                            <span class="absolute -top-1 -right-1 bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider animate-bounce">AI</span>
+                        </div>
+                        <h4 class="header-font text-xl font-bold text-sky-950">AI Flight Simulator</h4>
+                        <p class="text-sm text-slate-600">Chat live with friendly airport officer "Alex". Practice using the 10 words in interactive travel conversations!</p>
+                    </div>
+                    <button onclick="launchAiRoleplay()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl shadow-md hover:shadow-emerald-100 transition-all flex items-center justify-center gap-2">
+                        Chat AI <i class="fa-solid fa-comments"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- GAME PLAYGROUND: TERMINAL SORTING MATCH GAME  -->
+        <!-- ============================================= -->
+        <div id="gameSorting" class="page-transition hidden w-full max-w-4xl flex flex-col gap-6">
+            <div class="bg-white p-4 rounded-2xl border border-sky-100 flex items-center justify-between gap-4">
+                <button onclick="quitGameToPractice()" class="text-slate-600 hover:text-sky-600 font-bold flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-sky-50 transition-all">
+                    <i class="fa-solid fa-arrow-left-long"></i> Leave Game
+                </button>
+                <div class="text-center">
+                    <h3 class="header-font text-xl font-bold text-sky-950">Terminal Sorting</h3>
+                    <p class="text-xs text-sky-500">Click a word then click its simple definition to clear the runway!</p>
+                </div>
+                <div class="bg-sky-50 border border-sky-100 px-4 py-2 rounded-xl text-sky-900 font-bold text-sm">
+                    Solved: <span id="sortSolvedCount">0/5</span>
+                </div>
+            </div>
+
+            <!-- Match Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch relative">
+                <!-- Column 1: Left Items (Words) -->
+                <div class="space-y-3 flex flex-col justify-center" id="sortingColLeft">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+                
+                <!-- Column 2: Right Items (Definitions) -->
+                <div class="space-y-3 flex flex-col justify-center" id="sortingColRight">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- GAME PLAYGROUND: BOARDING QUIZ GAME           -->
+        <!-- ============================================= -->
+        <div id="gameBoarding" class="page-transition hidden w-full max-w-2xl bg-white rounded-3xl p-8 border border-sky-100 shadow-2xl flex flex-col gap-6">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+                <button onclick="quitGameToPractice()" class="text-slate-600 hover:text-sky-600 font-bold flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Exit
+                </button>
+                <span class="header-font text-lg font-bold text-sky-950" id="boardingQuizTitle">Boarding Quiz</span>
+                <div class="bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-xl text-indigo-900 font-extrabold text-xs">
+                    Score: <span id="quizStreak">0</span>
+                </div>
+            </div>
+
+            <!-- Question container -->
+            <div class="space-y-4">
+                <div class="text-xs font-bold text-indigo-500 uppercase tracking-widest text-center">Where does this bag belong?</div>
+                <p id="boardingQuestion" class="text-center font-bold text-lg md:text-xl text-slate-800 max-w-lg mx-auto bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    Question text
+                </p>
+            </div>
+
+            <!-- Options Grid -->
+            <div class="grid grid-cols-2 gap-4" id="boardingOptions">
+                <!-- Loaded dynamically via JS (Buttons with SVG icons) -->
+            </div>
+
+            <!-- Response Prompt State -->
+            <div id="quizFeedback" class="hidden p-4 rounded-2xl font-bold flex items-center justify-center gap-3 text-center">
+                <!-- Dynamically filled with Success/Error info -->
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- GAME PLAYGROUND: AI FLIGHT SIMULATOR (GEMINI) -->
+        <!-- ============================================= -->
+        <div id="gameAiRoleplay" class="page-transition hidden w-full max-w-4xl flex flex-col gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-emerald-100 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="quitGameToPractice()" class="text-slate-600 hover:text-sky-600 font-bold flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-slate-50 transition-all">
+                        <i class="fa-solid fa-arrow-left"></i> Exit Chat
+                    </button>
+                    <div class="h-6 w-px bg-slate-200 hidden md:block"></div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
+                        <span class="header-font font-bold text-sky-950">Roleplay Officer: Alex</span>
+                    </div>
+                </div>
+
+                <!-- Custom API Key Form or Default Status -->
+                <div class="flex flex-col sm:flex-row items-center gap-2">
+                    <span class="text-xs text-slate-500 font-medium">Use your custom Gemini Key (Optional):</span>
+                    <input type="password" id="geminiApiKey" placeholder="AI Key (leave blank for local simulation)" class="px-3 py-1.5 border border-slate-200 text-xs rounded-xl focus:outline-emerald-400 w-44">
+                </div>
+            </div>
+
+            <!-- Dialogue Visual Box -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-stretch h-[480px]">
+                
+                <!-- Left Sidebar: Character Companion & Word Checklist -->
+                <div class="md:col-span-1 bg-white border border-emerald-100 rounded-2xl p-4 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="text-center">
+                            <!-- Character Portrait -->
+                            <div class="w-20 h-20 bg-emerald-50 border border-emerald-200 rounded-full mx-auto flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-user-tie text-3xl text-emerald-600"></i>
+                            </div>
+                            <h5 class="header-font text-sm font-bold text-slate-800">Officer Alex</h5>
+                            <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Flight Attendant</span>
+                        </div>
+                        
+                        <!-- Travel Checklist of 10 words to practice -->
+                        <div class="space-y-2">
+                            <h6 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1">Word Mission checklist:</h6>
+                            <div class="space-y-1.5 text-xs font-semibold overflow-y-auto max-h-[160px]" id="roleplayChecklist">
+                                <!-- Checkboxes will be injected dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reset roleplay button -->
+                    <button onclick="resetRoleplayDialogue()" class="w-full py-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 rounded-xl text-xs font-bold transition-all text-slate-600">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Dialogue
+                    </button>
+                </div>
+
+                <!-- Right Sidebar: Interactive Conversation Box -->
+                <div class="md:col-span-3 bg-white border border-emerald-100 rounded-3xl flex flex-col overflow-hidden">
+                    <!-- Message Stream Area -->
+                    <div id="aiMessageStream" class="flex-grow p-4 overflow-y-auto space-y-4 text-sm scroll-smooth">
+                        <!-- Simulated Message Items Injected dynamically -->
+                    </div>
+
+                    <!-- Quick Pre-composed Practice Phrases (Extremely great for lower level students to easily learn dialogue!) -->
+                    <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap gap-1.5 items-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mr-1">Tap to paste:</span>
+                        <button onclick="pasteUserPhrase('Hello! Where is the boarding gate to my final destination?')" class="text-xs px-2.5 py-1.5 bg-white border border-slate-200 hover:border-emerald-500 rounded-lg text-slate-600 hover:text-emerald-700 transition-all">"Where is the boarding gate..."</button>
+                        <button onclick="pasteUserPhrase('Here is my boarding pass and my blue passport.')" class="text-xs px-2.5 py-1.5 bg-white border border-slate-200 hover:border-emerald-500 rounded-lg text-slate-600 hover:text-emerald-700 transition-all">"Here is my boarding pass..."</button>
+                        <button onclick="pasteUserPhrase('I have heavy luggage to check-in before my flight.')" class="text-xs px-2.5 py-1.5 bg-white border border-slate-200 hover:border-emerald-500 rounded-lg text-slate-600 hover:text-emerald-700 transition-all">"I have heavy luggage..."</button>
+                    </div>
+
+                    <!-- Chat input container -->
+                    <div class="p-3 bg-white border-t border-slate-100 flex gap-2">
+                        <input type="text" id="aiUserInput" placeholder="Type travel practice phrases using our 10 words..." class="flex-grow px-4 py-3 border border-slate-200 rounded-xl focus:outline-emerald-400 text-sm">
+                        <button onclick="sendAiMessage()" class="px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl shadow-md transition-all flex items-center justify-center gap-2 font-bold text-sm">
+                            Send <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- SCREEN 4: SUCCESS / CONGRATULATIONS SCREEN     -->
+        <!-- ============================================= -->
+        <div id="screenSuccess" class="page-transition hidden w-full max-w-2xl bg-white/95 rounded-3xl p-8 md:p-12 shadow-2xl border border-sky-100 text-center flex flex-col items-center gap-8 relative overflow-hidden">
+            <!-- Confetti Canvas -->
+            <canvas id="victoryCanvas" class="absolute inset-0 pointer-events-none z-0 w-full h-full"></canvas>
+
+            <div class="z-10 space-y-6 max-w-lg">
+                <!-- Glowing Golden Seal -->
+                <div class="w-24 h-24 bg-gradient-to-tr from-amber-300 to-yellow-500 rounded-full flex items-center justify-center shadow-lg shadow-amber-200 mx-auto animate-bounce">
+                    <i class="fa-solid fa-award text-5xl text-white"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="header-font text-3xl md:text-4xl font-extrabold text-sky-950">Mission Completed!</h2>
+                    <p class="text-slate-600">
+                        Amazing job! You finished your study journey, played the vocabulary games, and completed your travel training! You are ready to explore the skies!
+                    </p>
+                </div>
+
+                <!-- Printable Junior Explorer Passport / Certificate Card Layout -->
+                <div class="bg-gradient-to-br from-indigo-50 to-sky-50 border border-sky-100 rounded-2xl p-6 text-left relative overflow-hidden shadow-inner space-y-4">
+                    <div class="absolute -right-16 -bottom-16 w-32 h-32 bg-sky-200/40 rounded-full blur-xl pointer-events-none"></div>
+                    <div class="flex justify-between items-center border-b border-sky-100 pb-3">
+                        <div class="flex items-center gap-2 text-sky-900 font-extrabold text-xs tracking-wider uppercase">
+                            <i class="fa-solid fa-plane text-sky-500"></i> SKYLINE JUNIOR EXPLORER
+                        </div>
+                        <span class="text-[10px] bg-sky-500 text-white font-bold px-2 py-0.5 rounded-full">LEVEL A2</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Explorer Name:</label>
+                        <input type="text" id="explorerNameInput" value="Junior Traveler" class="w-full bg-white border border-sky-100 px-3 py-2 rounded-xl text-sky-950 font-bold focus:outline-sky-400">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Mastered Words:</span>
+                            <span class="font-bold text-sky-900">10 Essential Terms</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Status:</span>
+                            <span class="font-bold text-emerald-600 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-check"></i> Ready to Fly
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button onclick="changeScreen('Home')" class="px-6 py-3 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-xl shadow-md transition-all hover-bounce flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Restart Trip
+                    </button>
+                    <button onclick="triggerConfetti()" class="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> More Confetti!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Space Rule explanation -->
+    <footer class="w-full bg-white/60 backdrop-blur-md border-t border-sky-50 py-3 px-6 flex flex-col sm:flex-row justify-between items-center z-10 text-xs text-slate-400 gap-2">
+        <div class="flex items-center gap-2">
+            <span class="bg-indigo-50 text-indigo-700 px-2 py-1 rounded-md font-bold">Space Rule Applied</span>
+            <p>Word labels and images are aligned together to maximize cognitive association!</p>
+        </div>
+        <p class="font-medium text-slate-500">&copy; 2026 Airport Adventure - Ready for takeoff!</p>
+    </footer>
+
+    <script>
+        // --- CORE APPLICATION STATE ---
+        const vocabData = [
+            {
+                word: "Passport",
+                definition: "A little book with your photo and name that lets you travel to other countries.",
+                tip: "Keep it in your jacket pocket close to your chest so you never lose it!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="40" y="30" width="120" height="140" rx="10" fill="#1E3A8A" stroke="#0F172A" stroke-width="3" />
+                    <!-- Passport golden crest -->
+                    <circle cx="100" cy="100" r="30" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 2" />
+                    <circle cx="100" cy="100" r="20" fill="none" stroke="#F59E0B" stroke-width="2" />
+                    <line x1="100" y1="80" x2="100" y2="120" stroke="#F59E0B" stroke-width="2" />
+                    <line x1="80" y1="100" x2="120" y2="100" stroke="#F59E0B" stroke-width="2" />
+                    <!-- Gold Typography label -->
+                    <rect x="60" y="50" width="80" height="12" rx="3" fill="#F59E0B" />
+                    <rect x="80" y="145" width="40" height="8" rx="2" fill="#F59E0B" />
+                </svg>`
+            },
+            {
+                word: "Luggage",
+                definition: "The bags and suitcases you take with you on a trip.",
+                tip: "Make your suitcase unique with colorful stickers or tags to spot it easily!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Handle -->
+                    <rect x="85" y="15" width="30" height="30" rx="5" fill="none" stroke="#475569" stroke-width="6" />
+                    <!-- Wheels -->
+                    <circle cx="65" cy="175" r="12" fill="#1E293B" />
+                    <circle cx="135" cy="175" r="12" fill="#1E293B" />
+                    <!-- Main Suitcase body -->
+                    <rect x="45" y="40" width="110" height="125" rx="16" fill="#F59E0B" stroke="#78350F" stroke-width="4" />
+                    <!-- Front pocket -->
+                    <rect x="58" y="55" width="84" height="95" rx="10" fill="#D97706" />
+                    <!-- Tag -->
+                    <polygon points="120,70 140,80 135,90 115,80" fill="#F3F4F6" stroke="#1E293B" stroke-width="2" />
+                    <circle cx="123" cy="76" r="2" fill="#1E293B" />
+                </svg>`
+            },
+            {
+                word: "Boarding Pass",
+                definition: "A special paper or digital ticket that lets you get onto an airplane.",
+                tip: "Check the 'Gate' and 'Boarding Time' to know when and where to queue up!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="50" width="140" height="100" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="3" />
+                    <line x1="125" y1="50" x2="125" y2="150" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 4" />
+                    <!-- Passenger details lines -->
+                    <rect x="45" y="70" width="60" height="8" rx="2" fill="#0284C7" />
+                    <rect x="45" y="85" width="45" height="6" rx="2" fill="#38BDF8" />
+                    <!-- Barcode -->
+                    <rect x="135" y="70" width="4" height="60" fill="#0F172A" />
+                    <rect x="143" y="70" width="2" height="60" fill="#0F172A" />
+                    <rect x="148" y="70" width="6" height="60" fill="#0F172A" />
+                    <rect x="158" y="70" width="3" height="60" fill="#0F172A" />
+                    <!-- Plane logo icon -->
+                    <path d="M70 120 L85 115 L95 125 L92 110 L105 105 L80 100 Z" fill="#0284C7" />
+                </svg>`
+            },
+            {
+                word: "Destination",
+                definition: "The final place where you are going on your holiday or trip.",
+                tip: "Think of your happy place—whether a sunny beach, cozy cabin or beautiful city!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Post Pole -->
+                    <rect x="94" y="30" width="12" height="145" rx="2" fill="#78350F" />
+                    <!-- Signs -->
+                    <path d="M50 45 L135 45 L150 60 L135 75 L50 75 Z" fill="#EF4444" />
+                    <text x="65" y="65" fill="#FFFFFF" font-family="'Fredoka', sans-serif" font-weight="bold" font-size="14">TOKYO</text>
+                    
+                    <path d="M150 90 L65 90 L50 105 L65 120 L150 120 Z" fill="#10B981" />
+                    <text x="75" y="110" fill="#FFFFFF" font-family="'Fredoka', sans-serif" font-weight="bold" font-size="14">PARIS</text>
+                    
+                    <circle cx="100" cy="175" r="15" fill="#334155" />
+                </svg>`
+            },
+            {
+                word: "Flight",
+                definition: "A journey you make by flying in an airplane.",
+                tip: "Drink lots of water and chew gum during takeoff to protect your ears!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Clouds -->
+                    <circle cx="60" cy="140" r="25" fill="#E2E8F0" />
+                    <circle cx="90" cy="150" r="20" fill="#E2E8F0" />
+                    <circle cx="150" cy="80" r="18" fill="#F1F5F9" />
+                    <!-- Airplane -->
+                    <g transform="translate(10, 20) rotate(-15)">
+                        <!-- Wings -->
+                        <polygon points="100,50 120,10 140,50" fill="#94A3B8" />
+                        <polygon points="100,80 120,130 140,80" fill="#0284C7" />
+                        <!-- Body -->
+                        <rect x="50" y="50" width="110" height="30" rx="15" fill="#F1F5F9" stroke="#475569" stroke-width="3" />
+                        <!-- Tail -->
+                        <polygon points="55,50 35,20 45,50" fill="#0284C7" />
+                        <!-- Cockpit glass -->
+                        <path d="M140 50 C145 50, 155 57, 155 65 L140 65 Z" fill="#38BDF8" />
+                    </g>
+                </svg>`
+            },
+            {
+                word: "Hotel",
+                definition: "A building where you pay to sleep and stay during a vacation.",
+                tip: "Make sure you remember your hotel room number and key before going exploring!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Hotel Building Base -->
+                    <rect x="45" y="30" width="110" height="145" rx="8" fill="#4F46E5" stroke="#312E81" stroke-width="4" />
+                    <!-- Roof Label -->
+                    <rect x="55" y="15" width="90" height="20" rx="4" fill="#F59E0B" />
+                    <text x="68" y="30" fill="#FFFFFF" font-family="'Fredoka', sans-serif" font-weight="bold" font-size="12">HOTEL</text>
+                    <!-- Windows with yellow light -->
+                    <rect x="60" y="55" width="20" height="20" rx="3" fill="#FCD34D" />
+                    <rect x="120" y="55" width="20" height="20" rx="3" fill="#FCD34D" />
+                    <rect x="60" y="90" width="20" height="20" rx="3" fill="#FCD34D" />
+                    <rect x="120" y="90" width="20" height="20" rx="3" fill="#FCD34D" />
+                    <!-- Glass Entrance Doors -->
+                    <rect x="85" y="130" width="30" height="45" rx="2" fill="#E0F2FE" stroke="#312E81" stroke-width="2" />
+                    <line x1="100" y1="130" x2="100" y2="175" stroke="#312E81" stroke-width="2" />
+                </svg>`
+            },
+            {
+                word: "Ticket",
+                definition: "A small paper that shows you paid for a train, bus, or plane ride.",
+                tip: "Many tickets are on your mobile phone now! Keep your phone charged!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-10, 100, 100)">
+                        <!-- Vintage ticket outline with punched side bites -->
+                        <path d="M 35,70 C 45,70 50,65 50,55 L 150,55 C 150,65 155,70 165,70 L 165,130 C 155,130 150,135 150,145 L 50,145 C 50,135 45,130 35,130 Z" fill="#F97316" stroke="#7C2D12" stroke-width="4" />
+                        <!-- Dashed perforation line -->
+                        <line x1="65" y1="55" x2="65" y2="145" stroke="#7C2D12" stroke-width="2" stroke-dasharray="4 4" />
+                        <!-- Star design -->
+                        <polygon points="115,85 120,95 130,97 122,105 125,115 115,110 105,115 108,105 100,97 110,95" fill="#FEF08A" />
+                        <circle cx="50" cy="100" r="5" fill="#7C2D12" />
+                    </g>
+                </svg>`
+            },
+            {
+                word: "Map",
+                definition: "A picture of streets, cities, or countries that helps you find your way.",
+                tip: "Use offline digital maps if you don't have internet connection in a new country!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Folded map geometry -->
+                    <polygon points="30,50 70,30 110,50 150,30 150,150 110,170 70,150 30,170" fill="#86EFAC" stroke="#166534" stroke-width="3" />
+                    <!-- Folds shadows -->
+                    <polygon points="70,30 110,50 110,170 70,150" fill="#4ADE80" opacity="0.4" />
+                    <!-- Dotted Path -->
+                    <path d="M45,120 Q80,90 90,130 T135,80" fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" />
+                    <!-- Map Pin -->
+                    <g transform="translate(130, 60)">
+                        <path d="M12,2 C5.3,2 0,7.3 0,14 C0,21.5 12,34 12,34 C12,34 24,21.5 24,14 C24,7.3 18.7,2 12,2 Z" fill="#EF4444" />
+                        <circle cx="12" cy="12" r="5" fill="#FFFFFF" />
+                    </g>
+                </svg>`
+            },
+            {
+                word: "Tourist",
+                definition: "A person who travels to a new place for fun and vacation.",
+                tip: "Ask local people for recommendations—they always know the best food spots!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="90" fill="#F0FDF4" />
+                    <!-- Sun hat -->
+                    <ellipse cx="100" cy="65" rx="70" ry="18" fill="#FCD34D" stroke="#B45309" stroke-width="3" />
+                    <path d="M60 65 C60 40, 140 40, 140 65 Z" fill="#FCD34D" stroke="#B45309" stroke-width="3" />
+                    <rect x="59" y="60" width="82" height="6" fill="#EF4444" />
+                    <!-- Smiling Tourist Face -->
+                    <path d="M65 85 C65 130, 135 130, 135 85 Z" fill="#FFEDD5" stroke="#1E293B" stroke-width="3" />
+                    <!-- Sunglasses -->
+                    <rect x="70" y="80" width="25" height="18" rx="5" fill="#1E293B" />
+                    <rect x="105" y="80" width="25" height="18" rx="5" fill="#1E293B" />
+                    <line x1="95" y1="85" x2="105" y2="85" stroke="#1E293B" stroke-width="3" />
+                    <!-- Camera strapped around neck -->
+                    <rect x="80" y="140" width="40" height="25" rx="4" fill="#94A3B8" stroke="#1E293B" stroke-width="3" />
+                    <circle cx="100" cy="152" r="8" fill="#475569" stroke="#1E293B" stroke-width="2" />
+                    <rect x="85" y="135" width="10" height="5" fill="#1E293B" />
+                    <!-- Smile -->
+                    <path d="M92 110 Q100 118, 108 110" stroke="#1E293B" stroke-width="3" fill="none" />
+                </svg>`
+            },
+            {
+                word: "Departure",
+                definition: "The act of leaving a place to start your journey.",
+                tip: "Arrive at least 2 hours before an international departure to check in comfortably!",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="40" width="140" height="120" rx="12" fill="#1E293B" stroke="#0F172A" stroke-width="4" />
+                    <!-- Screen Grid -->
+                    <rect x="40" y="50" width="120" height="60" fill="#0284C7" rx="6" />
+                    <!-- Letter glow -->
+                    <text x="50" y="75" fill="#FFFFFF" font-family="'Fredoka', sans-serif" font-weight="bold" font-size="12" letter-spacing="1">DEPARTURES</text>
+                    <text x="50" y="95" fill="#10B981" font-family="monospace" font-weight="bold" font-size="11">GATE A10  -  ON TIME</text>
+                    <!-- Takeoff Icon graphic -->
+                    <path d="M60 145 L100 130 L115 140 L110 125 L125 120 L95 115 Z" fill="#F59E0B" />
+                    <line x1="50" y1="145" x2="150" y2="145" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                </svg>`
+            }
+        ];
+
+        // Global state tracking
+        let currentLearnIndex = 0;
+        let scoreStars = 0;
+        let isMuted = false;
+        let recognition = null;
+        let isListening = false;
+
+        // Sound generator configurations (Web Audio synth API)
+        let audioCtx = null;
+        function playBeep(type) {
+            if (isMuted) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.4);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                    osc.frequency.setValueAtTime(160, audioCtx.currentTime + 0.15); // Low slide
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'click') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime); // A4
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.12);
+                }
+            } catch (e) {
+                console.warn('Audio context init block:', e);
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const muteIcon = document.getElementById('muteIcon');
+            if (isMuted) {
+                muteIcon.className = "fa-solid fa-volume-xmark";
+                muteIcon.parentElement.classList.add('bg-rose-50', 'text-rose-600');
+            } else {
+                muteIcon.className = "fa-solid fa-volume-high";
+                muteIcon.parentElement.classList.remove('bg-rose-50', 'text-rose-600');
+                playBeep('click');
+            }
+        }
+
+        // Screen Router Controller
+        function changeScreen(screenName) {
+            playBeep('click');
+            
+            // Hide all screen nodes
+            const screens = ['screenHome', 'screenLearn', 'screenPractice', 'gameSorting', 'gameBoarding', 'gameAiRoleplay', 'screenSuccess'];
+            screens.forEach(s => {
+                const node = document.getElementById(s);
+                if (node) {
+                    node.classList.add('hidden');
+                }
+            });
+
+            // Display requested screen
+            const target = document.getElementById('screen' + screenName) || document.getElementById('game' + screenName);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Reveal Header Stats if inside a learning zone or game zone
+            const stats = document.getElementById('statsBadge');
+            if (screenName === 'Home') {
+                stats.classList.add('hidden');
+            } else {
+                stats.classList.remove('hidden');
+            }
+
+            // Screen Initializers
+            if (screenName === 'Learn') {
+                currentLearnIndex = 0;
+                renderLearnCard();
+            } else if (screenName === 'Success') {
+                triggerConfetti();
+            }
+        }
+
+        function awardStars(qty) {
+            scoreStars += qty;
+            document.getElementById('scoreValue').innerText = `Stars: ${scoreStars}`;
+            playBeep('success');
+        }
+
+        // Speak Word Outloud (TTS) with customizable Accent codes
+        function speakWord(accentLangCode = 'en-US') {
+            const word = vocabData[currentLearnIndex].word;
+            if ('speechSynthesis' in window) {
+                // Cancel active synthesis speech queues
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = accentLangCode;
+                
+                // Fetch dynamic browser native voices
+                const voices = window.speechSynthesis.getVoices();
+                let selectedVoice = voices.find(v => v.lang === accentLangCode);
+
+                // Fallback fuzzy selection
+                if (!selectedVoice) {
+                    selectedVoice = voices.find(v => v.lang.toLowerCase().startsWith(accentLangCode.toLowerCase()));
+                }
+                if (!selectedVoice) {
+                    selectedVoice = voices.find(v => v.lang.startsWith('en'));
+                }
+                
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                utterance.rate = 0.85; // Natural learning speed
+                window.speechSynthesis.speak(utterance);
+
+                // Highlight active accent visual pill
+                const usBtn = document.getElementById('accentUSBtn');
+                const ukBtn = document.getElementById('accentUKBtn');
+                if (usBtn && ukBtn) {
+                    if (accentLangCode === 'en-US') {
+                        usBtn.className = "px-2.5 py-1.5 bg-sky-100 border border-sky-400 text-sky-800 text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-sm";
+                        ukBtn.className = "px-2.5 py-1.5 bg-white hover:bg-sky-100 border border-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-sm";
+                    } else {
+                        ukBtn.className = "px-2.5 py-1.5 bg-sky-100 border border-sky-400 text-sky-800 text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-sm";
+                        usBtn.className = "px-2.5 py-1.5 bg-white hover:bg-sky-100 border border-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-sm";
+                    }
+                }
+            } else {
+                console.warn('Speech synthesis unsupported on this browser.');
+            }
+        }
+
+        // Speech Recognition Microphone Capture (Pronunciation Lab)
+        function toggleMicrophone() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const statusText = document.getElementById('micStatusText');
+            
+            if (!SpeechRecognition) {
+                if (statusText) statusText.innerHTML = `<span class="text-rose-500">Mic feature needs Google Chrome / Safari!</span>`;
+                return;
+            }
+
+            if (isListening) {
+                if (recognition) recognition.stop();
+                return;
+            }
+
+            playBeep('click');
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            const micBtn = document.getElementById('micBtn');
+            const micIcon = document.getElementById('micIcon');
+            const badge = document.getElementById('pronounceSuccessBadge');
+
+            recognition.onstart = () => {
+                isListening = true;
+                if (micBtn) {
+                    micBtn.classList.replace('bg-rose-500', 'bg-amber-500');
+                    micBtn.classList.add('animate-pulse');
+                }
+                if (micIcon) micIcon.className = "fa-solid fa-wave-square";
+                if (statusText) statusText.innerText = "Listening... say the word! 🎙️";
+                if (badge) badge.classList.add('hidden');
+            };
+
+            recognition.onresult = (event) => {
+                // Clean up speech result by stripping punctuation, periods, and collapsing spaces
+                const speechResult = event.results[0][0].transcript.toLowerCase()
+                    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g,"")
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                const targetWord = vocabData[currentLearnIndex].word.toLowerCase().trim();
+
+                // Highly forgiving phonetics dictionary designed to prevent false failures for A2 learners
+                const looseMatches = {
+                    "passport": ["passport", "pass port", "password", "past port", "passports"],
+                    "luggage": ["luggage", "luggages", "luggage is", "baggage", "lug gage", "lugages", "language"],
+                    "boarding pass": ["boarding pass", "boarding", "pass", "boarding card", "boarding passes", "boardingpass"],
+                    "destination": ["destination", "destinations", "destiny", "station"],
+                    "flight": ["flight", "flights", "fly", "light", "fight"],
+                    "hotel": ["hotel", "hotels", "motel", "hostel"],
+                    "ticket": ["ticket", "tickets", "take it"],
+                    "map": ["map", "maps", "mop", "mob"],
+                    "tourist": ["tourist", "tourists", "tourist is", "tourist s", "tourist card", "terrace", "purist"],
+                    "departure": ["departure", "departures", "depart", "departed", "parture"]
+                };
+
+                const acceptableVariants = looseMatches[targetWord] || [targetWord];
+                
+                // Let the student succeed if they say the exact word, any of our phonetic variants,
+                // or if the speech transcription has a minor overlap with either.
+                const isMatch = acceptableVariants.some(variant => 
+                    speechResult === variant || 
+                    speechResult.includes(variant) || 
+                    variant.includes(speechResult)
+                );
+
+                if (isMatch) {
+                    if (statusText) statusText.innerHTML = `<span class="text-emerald-600 font-bold">Awesome: "${speechResult}"! (+2 Stars)</span>`;
+                    if (badge) badge.classList.remove('hidden');
+                    awardStars(2);
+                    playBeep('success');
+                } else {
+                    if (statusText) statusText.innerHTML = `<span class="text-rose-500">Heard: "${speechResult}". Try again!</span>`;
+                    playBeep('wrong');
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.warn("Speech Recognition Error:", event.error);
+                if (statusText) {
+                    if (event.error === 'not-allowed') {
+                        statusText.innerText = "Please allow mic permissions!";
+                    } else {
+                        statusText.innerText = "Didn't hear you clearly. Tap and try again!";
+                    }
+                }
+                resetMicUI();
+            };
+
+            recognition.onend = () => {
+                resetMicUI();
+            };
+
+            recognition.start();
+        }
+
+        function resetMicUI() {
+            isListening = false;
+            const micBtn = document.getElementById('micBtn');
+            const micIcon = document.getElementById('micIcon');
+            if (micBtn) {
+                micBtn.className = "w-11 h-11 rounded-full bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center shadow-md transition-all hover:scale-105 active:scale-95 shrink-0";
+                micBtn.classList.remove('animate-pulse');
+            }
+            if (micIcon) micIcon.className = "fa-solid fa-microphone text-md";
+        }
+
+        // --- FLASHCARDS CORE ENGINE (SCREEN 2) ---
+        function renderLearnCard() {
+            const data = vocabData[currentLearnIndex];
+            
+            // Render text elements
+            document.getElementById('cardWord').innerText = data.word;
+            document.getElementById('cardDefinition').innerText = data.definition;
+            document.getElementById('cardMemoryTip').innerText = data.tip;
+            
+            // Load custom local vector graphic SVG
+            document.getElementById('cardGraphic').innerHTML = data.svg;
+
+            // Handle progress elements
+            const progressPct = ((currentLearnIndex + 1) / vocabData.length) * 100;
+            document.getElementById('learnProgress').style.width = `${progressPct}%`;
+            document.getElementById('learnCount').innerText = `Card ${currentLearnIndex + 1} / ${vocabData.length}`;
+
+            // Adjust navigation boundaries
+            const prevBtn = document.getElementById('prevCardBtn');
+            const nextBtn = document.getElementById('nextCardBtn');
+
+            // Handle first card state
+            if (currentLearnIndex === 0) {
+                prevBtn.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                prevBtn.classList.remove('opacity-40', 'pointer-events-none');
+            }
+
+            // Handle graduation / last card action
+            if (currentLearnIndex === vocabData.length - 1) {
+                nextBtn.innerHTML = `Go Play Games! <i class="fa-solid fa-gamepad"></i>`;
+                nextBtn.classList.replace('bg-sky-500', 'bg-emerald-500');
+                nextBtn.classList.replace('hover:bg-sky-600', 'hover:bg-emerald-600');
+            } else {
+                nextBtn.innerHTML = `Next <i class="fa-solid fa-chevron-right"></i>`;
+                nextBtn.classList.replace('bg-emerald-500', 'bg-sky-500');
+                nextBtn.classList.replace('hover:bg-emerald-600', 'hover:bg-sky-600');
+            }
+
+            // Reset Pronunciation Lab states on card switch
+            const statusText = document.getElementById('micStatusText');
+            if (statusText) statusText.innerText = "Tap the microphone to speak...";
+            const badge = document.getElementById('pronounceSuccessBadge');
+            if (badge) badge.classList.add('hidden');
+            
+            // Speak the new word on loading to reinforce learn connection (Defaults to US Accent)
+            setTimeout(() => speakWord('en-US'), 350);
+        }
+
+        function navigateCards(dir) {
+            currentLearnIndex += dir;
+            if (currentLearnIndex >= vocabData.length) {
+                // Done with vocabulary, route to practice hub!
+                awardStars(5);
+                changeScreen('Practice');
+            } else if (currentLearnIndex < 0) {
+                currentLearnIndex = 0;
+            } else {
+                playBeep('click');
+                renderLearnCard();
+            }
+        }
+
+        // --- GAME 1 ENGINE: TERMINAL SORTING MATCH GAME ---
+        let selectedLeftWord = null;
+        let selectedRightDef = null;
+        let solvedMatches = 0;
+        let activePairs = [];
+
+        function quitGameToPractice() {
+            changeScreen('Practice');
+        }
+
+        function launchSortingGame() {
+            changeScreen('Sorting');
+            solvedMatches = 0;
+            document.getElementById('sortSolvedCount').innerText = "0/5";
+            selectedLeftWord = null;
+            selectedRightDef = null;
+
+            // Pick 5 random items to build matching challenge
+            const shuffled = [...vocabData].sort(() => 0.5 - Math.random());
+            activePairs = shuffled.slice(0, 5);
+
+            // Left items shuffled
+            const leftShuffled = [...activePairs].sort(() => 0.5 - Math.random());
+            // Right items shuffled
+            const rightShuffled = [...activePairs].sort(() => 0.5 - Math.random());
+
+            // Build Left Column layout (Words)
+            const leftCol = document.getElementById('sortingColLeft');
+            leftCol.innerHTML = '';
+            leftShuffled.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 bg-white border border-slate-200 text-sky-950 font-bold text-lg rounded-2xl shadow-sm text-left hover:border-sky-500 hover:bg-sky-50/50 transition-all flex items-center justify-between";
+                btn.innerHTML = `<span>${item.word}</span> <i class="fa-solid fa-chevron-right text-slate-300"></i>`;
+                btn.dataset.word = item.word;
+                btn.onclick = () => selectLeftItem(btn, item.word);
+                leftCol.appendChild(btn);
+            });
+
+            // Build Right Column layout (Definitions)
+            const rightCol = document.getElementById('sortingColRight');
+            rightCol.innerHTML = '';
+            rightShuffled.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 bg-white border border-slate-200 text-slate-700 text-sm rounded-2xl shadow-sm text-left hover:border-sky-500 hover:bg-sky-50/50 transition-all";
+                btn.innerText = item.definition;
+                btn.dataset.definition = item.definition;
+                btn.onclick = () => selectRightItem(btn, item.definition);
+                rightCol.appendChild(btn);
+            });
+        }
+
+        function selectLeftItem(element, word) {
+            playBeep('click');
+            // Remove previous active outline
+            const list = document.querySelectorAll('#sortingColLeft button');
+            list.forEach(node => node.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-50'));
+            
+            selectedLeftWord = word;
+            element.classList.add('ring-4', 'ring-sky-400', 'bg-sky-50');
+
+            checkSortingMatch();
+        }
+
+        function selectRightItem(element, definition) {
+            playBeep('click');
+            // Remove previous active outline
+            const list = document.querySelectorAll('#sortingColRight button');
+            list.forEach(node => node.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-50'));
+            
+            selectedRightDef = definition;
+            element.classList.add('ring-4', 'ring-sky-400', 'bg-sky-50');
+
+            checkSortingMatch();
+        }
+
+        function checkSortingMatch() {
+            if (selectedLeftWord && selectedRightDef) {
+                // Find standard matching item in datasets
+                const targetObj = activePairs.find(p => p.word === selectedLeftWord);
+                if (targetObj && targetObj.definition === selectedRightDef) {
+                    // MATCH FOUND!
+                    awardStars(2);
+                    solvedMatches++;
+                    document.getElementById('sortSolvedCount').innerText = `${solvedMatches}/5`;
+
+                    // Animate and disable matched buttons
+                    const leftBtn = document.querySelector(`#sortingColLeft button[data-word="${selectedLeftWord}"]`);
+                    const rightBtn = document.querySelector(`#sortingColRight button[data-definition="${selectedRightDef}"]`);
+                    
+                    if (leftBtn) {
+                        leftBtn.className = "w-full p-4 bg-emerald-50 border-2 border-emerald-500 text-emerald-800 font-bold text-lg rounded-2xl shadow-sm text-left flex items-center justify-between opacity-50 pointer-events-none";
+                        leftBtn.innerHTML = `<span>${selectedLeftWord}</span> <i class="fa-solid fa-circle-check"></i>`;
+                    }
+                    if (rightBtn) {
+                        rightBtn.className = "w-full p-4 bg-emerald-50 border-2 border-emerald-500 text-emerald-800 text-sm rounded-2xl shadow-sm text-left opacity-50 pointer-events-none";
+                    }
+
+                    // Reset choices
+                    selectedLeftWord = null;
+                    selectedRightDef = null;
+
+                    // Victory State Check
+                    if (solvedMatches === 5) {
+                        setTimeout(() => {
+                            awardStars(5);
+                            changeScreen('Success');
+                        }, 800);
+                    }
+                } else {
+                    // WRONG MATCH
+                    playBeep('wrong');
+                    
+                    // Reset styling indicators with wobble alert
+                    const leftBtn = document.querySelector(`#sortingColLeft button[data-word="${selectedLeftWord}"]`);
+                    const rightBtn = document.querySelector(`#sortingColRight button[data-definition="${selectedRightDef}"]`);
+                    
+                    if (leftBtn) leftBtn.classList.add('animate-shake');
+                    if (rightBtn) rightBtn.classList.add('animate-shake');
+                    
+                    setTimeout(() => {
+                        if (leftBtn) {
+                            leftBtn.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-50', 'animate-shake');
+                        }
+                        if (rightBtn) {
+                            rightBtn.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-50', 'animate-shake');
+                        }
+                    }, 500);
+
+                    selectedLeftWord = null;
+                    selectedRightDef = null;
+                }
+            }
+        }
+
+        // --- GAME 2 ENGINE: BOARDING QUIZ GAME ---
+        let currentQuizIndex = 0;
+        let quizStreak = 0;
+        let quizPairs = [];
+
+        function launchBoardingGame() {
+            changeScreen('Boarding');
+            quizStreak = 0;
+            currentQuizIndex = 0;
+            document.getElementById('quizStreak').innerText = "0";
+            document.getElementById('quizFeedback').className = "hidden";
+            
+            // Take random subset of 4 words to serve as rounds
+            quizPairs = [...vocabData].sort(() => 0.5 - Math.random()).slice(0, 4);
+            loadQuizRound();
+        }
+
+        function loadQuizRound() {
+            if (currentQuizIndex >= quizPairs.length) {
+                // All rounds passed successfully!
+                awardStars(5);
+                setTimeout(() => changeScreen('Success'), 1000);
+                return;
+            }
+
+            const targetItem = quizPairs[currentQuizIndex];
+            document.getElementById('boardingQuizTitle').innerText = `Boarding Quiz: Gate ${currentQuizIndex + 1}`;
+            document.getElementById('boardingQuestion').innerText = `"${targetItem.definition}"`;
+            document.getElementById('quizFeedback').className = "hidden";
+
+            // Generate Options (1 Correct, 3 Distractors)
+            let options = [targetItem];
+            const distractors = vocabData.filter(v => v.word !== targetItem.word);
+            const shuffledDistractors = distractors.sort(() => 0.5 - Math.random()).slice(0, 3);
+            options = options.concat(shuffledDistractors).sort(() => 0.5 - Math.random());
+
+            // Render options
+            const optionsContainer = document.getElementById('boardingOptions');
+            optionsContainer.innerHTML = '';
+            options.forEach(opt => {
+                const button = document.createElement('button');
+                button.className = "bg-slate-50 border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 p-4 rounded-2xl flex flex-col items-center justify-center gap-3 transition-all transform hover:scale-102";
+                
+                // Add the SVG image element directly for Spatial visual connection!
+                button.innerHTML = `
+                    <div class="w-20 h-20">${opt.svg}</div>
+                    <span class="font-bold text-sky-950">${opt.word}</span>
+                `;
+                button.onclick = () => submitQuizAnswer(opt.word === targetItem.word);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function submitQuizAnswer(isCorrect) {
+            const fb = document.getElementById('quizFeedback');
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                awardStars(3);
+                quizStreak++;
+                document.getElementById('quizStreak').innerText = quizStreak;
+                
+                fb.className = "p-4 bg-emerald-100 border border-emerald-200 rounded-2xl font-bold flex items-center justify-center gap-3 text-emerald-800 text-center";
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-xl animate-bounce"></i> Correct! Safe Travels!`;
+                
+                // Advance
+                currentQuizIndex++;
+                setTimeout(loadQuizRound, 1500);
+            } else {
+                playBeep('wrong');
+                fb.className = "p-4 bg-rose-100 border border-rose-200 rounded-2xl font-bold flex items-center justify-center gap-3 text-rose-800 text-center";
+                fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-xl animate-shake"></i> Uh oh! That's not the right document. Try again!`;
+                
+                // Shake options slightly
+                const optionsContainer = document.getElementById('boardingOptions');
+                optionsContainer.classList.add('animate-shake');
+                setTimeout(() => optionsContainer.classList.remove('animate-shake'), 400);
+            }
+        }
+
+        // --- GAME 3 ENGINE: AI CHAT ROLEPLAY FLIGHT SIMULATOR (GEMINI DRIVER) ---
+        let roleplayChecklistState = {};
+        let dialogueHistory = [];
+
+        function launchAiRoleplay() {
+            changeScreen('AiRoleplay');
+            dialogueHistory = [];
+            
+            // Build Vocabulary practice checklist
+            const checkContainer = document.getElementById('roleplayChecklist');
+            checkContainer.innerHTML = '';
+            
+            vocabData.forEach(item => {
+                roleplayChecklistState[item.word.toLowerCase()] = false;
+                
+                const div = document.createElement('div');
+                div.className = "flex items-center gap-2 text-slate-600";
+                div.id = `chk-${item.word.toLowerCase()}`;
+                div.innerHTML = `
+                    <i class="fa-regular fa-square text-slate-300"></i>
+                    <span>${item.word}</span>
+                `;
+                checkContainer.appendChild(div);
+            });
+
+            // Initial greeting message
+            appendChatMessage("assistant", "Hello there, traveler! ✈️ Welcome to the gate. I am Officer Alex. May I see your <b>boarding pass</b> and <b>passport</b>, please? Or do you need a <b>map</b> of our terminal?");
+        }
+
+        function checkKeywordsInText(userText) {
+            const textLower = userText.toLowerCase();
+            vocabData.forEach(item => {
+                const keyword = item.word.toLowerCase();
+                if (textLower.includes(keyword) && !roleplayChecklistState[keyword]) {
+                    roleplayChecklistState[keyword] = true;
+                    
+                    // Style checkbox to Green Checked!
+                    const checkbox = document.getElementById(`chk-${keyword}`);
+                    if (checkbox) {
+                        checkbox.className = "flex items-center gap-2 text-emerald-600 font-bold";
+                        checkbox.innerHTML = `<i class="fa-solid fa-square-check text-emerald-500"></i> <span>${item.word}</span>`;
+                    }
+                    
+                    awardStars(3);
+                }
+            });
+
+            // Check if all 10 words are checked off!
+            const allPassed = Object.values(roleplayChecklistState).every(status => status === true);
+            if (allPassed) {
+                appendChatMessage("assistant", "Wow! You have used all 10 vocabulary words perfectly! You are certified for international exploration!");
+                setTimeout(() => changeScreen('Success'), 3000);
+            }
+        }
+
+        function appendChatMessage(role, text) {
+            const stream = document.getElementById('aiMessageStream');
+            const messageRow = document.createElement('div');
+            messageRow.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+
+            const bubble = document.createElement('div');
+            if (role === 'user') {
+                bubble.className = "bg-indigo-500 text-white p-4 rounded-2xl rounded-tr-none max-w-md shadow-md";
+            } else {
+                bubble.className = "bg-emerald-50 text-slate-800 p-4 rounded-2xl rounded-tl-none max-w-md border border-emerald-100 shadow-md";
+            }
+            bubble.innerHTML = text;
+
+            messageRow.appendChild(bubble);
+            stream.appendChild(messageRow);
+            
+            // Scroll smoothly to bottom
+            stream.scrollTop = stream.scrollHeight;
+        }
+
+        function pasteUserPhrase(phrase) {
+            document.getElementById('aiUserInput').value = phrase;
+            playBeep('click');
+        }
+
+        // Send user chat text and query Gemini API
+        async function sendAiMessage() {
+            const inputField = document.getElementById('aiUserInput');
+            const userMsg = inputField.value.trim();
+            if (!userMsg) return;
+
+            // Clear input box
+            inputField.value = '';
+            playBeep('click');
+
+            // Render user bubble
+            appendChatMessage("user", userMsg);
+
+            // Scrape checkoff words
+            checkKeywordsInText(userMsg);
+
+            // Add indicator message
+            const loadingBubble = document.createElement('div');
+            loadingBubble.className = "flex justify-start text-xs text-slate-400 items-center gap-2 p-2";
+            loadingBubble.id = "aiChatLoading";
+            loadingBubble.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin text-emerald-500 text-sm"></i> officer is thinking...`;
+            document.getElementById('aiMessageStream').appendChild(loadingBubble);
+
+            const userKey = document.getElementById('geminiApiKey').value.trim();
+
+            // Prepare payload
+            const systemPrompt = `
+                You are Officer Alex, a warm, patient, and highly interactive A2 English Flight Attendant and Customs Agent.
+                The user is an elementary A2 English student practicing travel vocabulary.
+                Respond in simple English, maximum 2 sentences. Use short phrases. Keep it fun.
+                The 10 target words are: Passport, Luggage, Boarding Pass, Destination, Flight, Hotel, Ticket, Map, Tourist, Departure.
+                Gently encourage them or ask travel questions like "Where is your destination?" or "Do you have any luggage to check-in?"
+            `;
+
+            // Push to dialogue history format
+            dialogueHistory.push({ role: "user", parts: [{ text: userMsg }] });
+
+            let aiResponseText = "";
+
+            try {
+                // If the user did not specify an API key, fallback to local rule-based simulation so it's always responsive offline!
+                if (!userKey) {
+                    aiResponseText = getLocalMockAiResponse(userMsg);
+                } else {
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${userKey}`;
+                    const payload = {
+                        contents: dialogueHistory,
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    };
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    aiResponseText = result.candidates?.[0]?.content?.parts?.[0]?.text || "Yes! Excellent traveler. Do you need anything else for your trip?";
+                }
+            } catch (err) {
+                console.error("Gemini API direct query error:", err);
+                aiResponseText = getLocalMockAiResponse(userMsg);
+            } finally {
+                // Clear loading spinner
+                const spinner = document.getElementById('aiChatLoading');
+                if (spinner) spinner.remove();
+            }
+
+            // Render AI Response
+            appendChatMessage("assistant", aiResponseText);
+            dialogueHistory.push({ role: "model", parts: [{ text: aiResponseText }] });
+            
+            // Check off any keywords Officer Alex mentioned to help teach!
+            checkKeywordsInText(aiResponseText);
+        }
+
+        // Mock dialog engine for instant local offline learning
+        function getLocalMockAiResponse(text) {
+            const lower = text.toLowerCase();
+            if (lower.includes("hello") || lower.includes("hi")) {
+                return "Hello, explorer! It is great to see you today. What is your final <b>destination</b> on this sunny day?";
+            }
+            if (lower.includes("passport")) {
+                return "Ah, yes, a beautiful <b>passport</b>. It lets us travel to new worlds. Do you also have a <b>boarding pass</b> for your seat?";
+            }
+            if (lower.includes("boarding pass") || lower.includes("ticket")) {
+                return "Perfect boarding pass! The gate opens soon for your next amazing <b>flight</b>. Are you a <b>tourist</b> or traveling for work?";
+            }
+            if (lower.includes("luggage")) {
+                return "Let me check-in your heavy <b>luggage</b> bags. Please verify your <b>departure</b> time on the screen so you don't miss the gate!";
+            }
+            if (lower.includes("destination") || lower.includes("hotel") || lower.includes("map")) {
+                return "Very nice! When you arrive, make sure to keep a folded <b>map</b> to find your warm <b>hotel</b> cozy room!";
+            }
+            return "That is wonderful! Do you have your <b>luggage</b> ready to go on this journey? Tell me more about your plans!";
+        }
+
+        function resetRoleplayDialogue() {
+            document.getElementById('aiMessageStream').innerHTML = '';
+            launchAiRoleplay();
+        }
+
+        // --- CELEBRATION CONFETTI DRAWING CANVAS ---
+        let confettiInterval = null;
+        function triggerConfetti() {
+            playBeep('success');
+            const canvas = document.getElementById('victoryCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+
+            const particles = [];
+            const colors = ['#0ea5e9', '#6366f1', '#10b981', '#f59e0b', '#ec4899'];
+
+            for (let i = 0; i < 60; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * canvas.height,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+
+            let start = Date.now();
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, index) => {
+                    p.tiltAngle += p.tiltAngleIncremental;
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    p.x += Math.sin(p.tiltAngle);
+                    p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
+
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                    ctx.stroke();
+                });
+
+                if (Date.now() - start < 4000) {
+                    requestAnimationFrame(draw);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            draw();
+        }
+
+        // Handle sizing changes on viewport
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('victoryCanvas');
+            if (canvas && !canvas.classList.contains('hidden')) {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+        });
+
+        // Initialize state after document loads fully
+        window.onload = function() {
+            // Warm up audio system on first tap safely
+            document.body.addEventListener('click', () => {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }, { once: true });
+        }
+    </script>
+
+    <style>
+        /* CSS Keyframe shake animations for error response */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</body>
+</html>
